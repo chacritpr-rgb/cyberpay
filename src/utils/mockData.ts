@@ -1,0 +1,152 @@
+import { GamePackage, PaymentMethod } from '../types';
+
+export const gamePackages: GamePackage[] = [
+  {
+    id: 'pkg_100',
+    name: '100 Diamonds',
+    amount: 100,
+    currency: 'THB',
+    price: 35,
+    originalPrice: 35,
+  },
+  {
+    id: 'pkg_310',
+    name: '310 Diamonds',
+    amount: 310,
+    currency: 'THB',
+    price: 99,
+    originalPrice: 110,
+    discount: 10,
+    bonusPoints: 31,
+    badge: 'ประหยัด',
+  },
+  {
+    id: 'pkg_520',
+    name: '520 Diamonds',
+    amount: 520,
+    currency: 'THB',
+    price: 165,
+    originalPrice: 190,
+    discount: 13,
+    bonusPoints: 52,
+    badge: 'ประหยัด',
+  },
+  {
+    id: 'pkg_1060',
+    name: '1,060 Diamonds',
+    amount: 1060,
+    currency: 'THB',
+    price: 330,
+    originalPrice: 350,
+    discount: 6,
+    bonusPoints: 106,
+    badge: 'ประหยัด',
+  },
+  {
+    id: 'pkg_2180',
+    name: '2,180 Diamonds',
+    amount: 2180,
+    currency: 'THB',
+    price: 660,
+    originalPrice: 750,
+    discount: 12,
+    bonusPoints: 218,
+    badge: 'ประหยัด',
+  },
+  {
+    id: 'pkg_5600',
+    name: '5,600 Diamonds',
+    amount: 5600,
+    currency: 'THB',
+    price: 1650,
+    originalPrice: 1900,
+    discount: 13,
+    bonusPoints: 560,
+    badge: 'ประหยัด',
+  },
+];
+
+export const paymentMethods: PaymentMethod[] = [
+  {
+    id: 'promptpay',
+    name: 'PromptPay',
+    description: 'สแกน QR Code ด้วยแอปธนาคาร',
+    icon: '📱',
+    processingTime: 'ทันที - 1 นาที',
+    isAvailable: true,
+  },
+  {
+    id: 'truemoney',
+    name: 'TrueMoney Wallet',
+    description: 'ชำระเงินผ่าน TrueMoney',
+    icon: '💚',
+    processingTime: 'ทันที - 5 นาที',
+    isAvailable: true,
+  },
+  {
+    id: 'mobile_banking',
+    name: 'Mobile Banking',
+    description: 'โอนเงินผ่านแอปธนาคาร',
+    icon: '🏦',
+    processingTime: '1-5 นาที',
+    isAvailable: true,
+  },
+  {
+    id: '7eleven',
+    name: '7-Eleven',
+    description: 'ชำระเงินที่เคาน์เตอร์ 7-Eleven',
+    icon: '🏪',
+    processingTime: '5-15 นาที',
+    isAvailable: true,
+  },
+  {
+    id: 'credit_card',
+    name: 'Credit/Debit Card',
+    description: 'Visa, Mastercard, KCB',
+    icon: '💳',
+    processingTime: 'ทันที - 1 นาที',
+    isAvailable: true,
+  },
+  {
+    id: 'paypal',
+    name: 'PayPal',
+    description: 'ชำระเงินผ่าน PayPal',
+    icon: '🅿️',
+    processingTime: 'ทันที - 1 นาที',
+    isAvailable: true,
+  },
+  {
+    id: 'usdt',
+    name: 'USDT (Tether)',
+    description: 'TRC20 / ERC20',
+    icon: '💵',
+    processingTime: '5-30 นาที',
+    minAmount: 5,
+    isAvailable: true,
+  },
+  {
+    id: 'bitcoin',
+    name: 'Bitcoin',
+    description: 'BTC Network',
+    icon: '₿',
+    processingTime: '10-60 นาที',
+    minAmount: 10,
+    isAvailable: true,
+  },
+];
+
+// Mock promo codes
+export const promoCodes: Record<string, { discount: number; type: 'percentage' | 'fixed' }> = {
+  'WELCOME10': { discount: 10, type: 'percentage' },
+  'SAVE50': { discount: 50, type: 'fixed' },
+  'SUMMER20': { discount: 20, type: 'percentage' },
+  'LUCKY100': { discount: 100, type: 'fixed' },
+};
+
+// Mock player data for validation
+export const mockPlayers: Record<string, { nickname: string; level: number }> = {
+  '12345': { nickname: 'Dragon_Slayer', level: 45 },
+  '67890': { nickname: 'Phoenix_Fire', level: 32 },
+  '11111': { nickname: 'Shadow_Knight', level: 58 },
+  'test123': { nickname: 'Test_Player', level: 10 },
+};
