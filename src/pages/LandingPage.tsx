@@ -1,5 +1,5 @@
 import React from 'react';
-import { Zap, Shield, Zap as ZapIcon, Clock, Users, TrendingUp } from 'lucide-react';
+import { ChevronRight, Zap, Shield, Smartphone, Coins, TrendingUp, Award } from 'lucide-react';
 
 interface LandingPageProps {
   onStartTopUp: () => void;
@@ -7,56 +7,63 @@ interface LandingPageProps {
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onStartTopUp }) => {
   return (
-    <div className="space-y-12">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
       {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 blur-3xl" />
-        <div className="relative pt-12 pb-20 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <div className="inline-block">
-              <span className="inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-full text-cyan-400 text-sm font-semibold">
-                <Zap className="w-4 h-4" />
-                เติมเงินเกมอย่างรวดเร็ว
-              </span>
+      <section className="relative overflow-hidden px-4 py-20 sm:px-6 lg:px-8">
+        {/* Background animation */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" />
+          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto">
+          <div className="text-center">
+            {/* Logo/Brand */}
+            <div className="mb-8 inline-block">
+              <div className="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full">
+                <span className="text-white font-bold text-sm">🎮 CYBERPAY</span>
+              </div>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold">
-              <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-                เติมเงิน ง่าย รวดเร็ว
-              </span>
+            {/* Main Heading */}
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400">
+              เติมเงินเกมแบบ
               <br />
-              <span className="text-white">ปลอดภัยและเชื่อถือได้</span>
+              ปลอดภัยและรวดเร็ว
             </h1>
 
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              แพลตฟอร์มเติมเงินเกมที่ครบครัน ด้วยหลายวิธีการชำระเงิน ส่วนลดพิเศษ และบริการที่รวดเร็ว
+            {/* Subheading */}
+            <p className="text-xl sm:text-2xl text-slate-300 mb-8 max-w-3xl mx-auto">
+              CYBERPAY - แพลตฟอร์มเติมเงินเกมที่ครบครัน ด้วย 8 วิธีการชำระเงิน ส่วนลดพิเศษ และการตรวจสอบข้อมูลอัตโนมัติ
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
               <button
                 onClick={onStartTopUp}
-                className="px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-semibold rounded-lg transition duration-200 shadow-lg shadow-cyan-500/30"
+                className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-lg hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300 flex items-center justify-center gap-2 group"
               >
-                เริ่มเติมเงินเลย
+                เติมเงินเลย
+                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </button>
-              <button className="px-8 py-3 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-lg border border-slate-700 transition duration-200">
-                ดูเพิ่มเติม
+              <button className="px-8 py-4 border-2 border-cyan-500 text-cyan-400 font-bold rounded-lg hover:bg-cyan-500/10 transition-all duration-300">
+                ดูรายละเอียด
               </button>
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 pt-8 border-t border-slate-700">
+            <div className="grid grid-cols-3 gap-4 max-w-md mx-auto text-center">
               <div>
-                <p className="text-2xl font-bold text-cyan-400">100K+</p>
-                <p className="text-sm text-gray-400">ผู้ใช้งาน</p>
+                <p className="text-3xl font-bold text-cyan-400">100K+</p>
+                <p className="text-sm text-slate-400">ผู้ใช้งาน</p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-cyan-400">24/7</p>
-                <p className="text-sm text-gray-400">บริการ</p>
+                <p className="text-3xl font-bold text-blue-400">24/7</p>
+                <p className="text-sm text-slate-400">บริการ</p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-cyan-400">50+</p>
-                <p className="text-sm text-gray-400">เกมที่รองรับ</p>
+                <p className="text-3xl font-bold text-purple-400">50+</p>
+                <p className="text-sm text-slate-400">เกม</p>
               </div>
             </div>
           </div>
